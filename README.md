@@ -1,4 +1,4 @@
-# Mikhail Baltushkin — personal website
+<!--# Mikhail Baltushkin — personal website
 
 This is a static, dependency-free website intended for **GitHub Pages**. It includes research, publications, selected projects, teaching, and public PDF copies of the CV and industry resume. The design is deliberately text-led, without counters or promotional taglines.
 
@@ -47,4 +47,4 @@ Open http://localhost:8000/. No Node, Quarto, build command, or package installa
 - Replace `assets/docs/cv.pdf` and `assets/docs/resume.pdf` if needed, but verify they are public-safe versions before publishing.
 - The Poincaré-section figure in `assets/images/` comes from the supplied double-pendulum report.
 
-The name, institution, academic details, and links are drawn from the supplied CV/resume, published paper, public GitHub projects, and research report. Review personal details and project descriptions before making them public.
+The name, institution, academic details, and links are drawn from the supplied CV/resume, published paper, public GitHub projects, and research report. Review personal details and project descriptions before making them public.-->
