@@ -1,7 +1,20 @@
-(()=>{'use strict';const doc=document.documentElement;let saved='';try{saved=localStorage.getItem('mb-theme')||''}catch(e){}if(saved==='light'||saved==='dark')doc.dataset.theme=saved;
-const theme=document.getElementById('theme-toggle');const updateTheme=()=>{if(theme)theme.setAttribute('aria-label',doc.dataset.theme==='light'?'Switch to dark theme':'Switch to light theme')};updateTheme();theme?.addEventListener('click',()=>{doc.dataset.theme=doc.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('mb-theme',doc.dataset.theme)}catch(e){}updateTheme();draw()});
-const menu=document.getElementById('menu-toggle'),nav=document.getElementById('nav');menu?.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=String(new Date().getFullYear())});
-const canvas=document.getElementById('orbit-canvas');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;let w=0,h=0,dpr=1,t=0;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function resize(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
-function draw(){if(!w||!h)return;ctx.clearRect(0,0,w,h);const dark=doc.dataset.theme==='dark';ctx.strokeStyle=dark?'rgba(177,204,241,.13)':'rgba(44,98,171,.12)';ctx.lineWidth=1;for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(w*i/6,0);ctx.lineTo(w*i/6,h);ctx.stroke()}
-const centerX=w*.5,centerY=h*.50,scale=Math.min(w,h)*.29;for(let j=0;j<3;j++){ctx.beginPath();for(let i=0;i<=1000;i++){const u=i/1000*Math.PI*6,theta=u+t*(j%2?-.13:.16),a=1.1+j*.13;const x=centerX+scale*(.93*Math.cos(theta*a)+.2*Math.sin(theta*2.4+j));const y=centerY+scale*(.83*Math.sin(theta*.68+j*.34)+.17*Math.cos(theta*2.2));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=dark?['rgba(98,183,255,.75)','rgba(194,177,255,.62)','rgba(131,215,222,.55)'][j]:['rgba(28,106,200,.62)','rgba(90,117,213,.54)','rgba(44,166,180,.52)'][j];ctx.lineWidth=1.3+j*.15;ctx.stroke()}}
-window.addEventListener('resize',resize,{passive:true});resize();if(!reduced){let visible=true;const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.05});observer.observe(canvas);function tick(){if(visible){t+=.006;draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick)}})();
+const root = document.documentElement;
+const toggle = document.getElementById('theme-toggle');
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  toggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+}
+
+let saved;
+try { saved = localStorage.getItem('mb-theme'); } catch {}
+setTheme(saved === 'dark' ? 'dark' : 'light');
+
+toggle.addEventListener('click', () => {
+  setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  try { localStorage.setItem('mb-theme', root.dataset.theme); } catch {}
+});
+
+document.querySelectorAll('[data-year]').forEach(el => {
+  el.textContent = new Date().getFullYear();
+});
